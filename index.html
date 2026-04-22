@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Rastie Lanina ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;overflow:hidden;
+  font-family:'Inter',sans-serif;
+  background:#080010;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Animated bg gradient */
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse at 55% 25%,#2a0040 0%,#0d000f 55%,#000008 100%);
+  transition:background 2s ease;
+}
+
+/* Hearts */
+.heart{position:fixed;pointer-events:none;z-index:1;}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.7) 100%);
+  pointer-events:none;z-index:2;
+}
+
+/* Progress dots */
+#progress{
+  position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.55rem;z-index:20;
+}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,120,180,.25);transition:all .4s ease;
+}
+.dot.active{background:#ff6ec7;box-shadow:0 0 8px #ff6ec7;transform:scale(1.4);}
+.dot.done{background:rgba(255,110,190,.5);}
+
+/* Stage */
+#stage{
+  position:relative;z-index:10;
+  width:100%;max-width:680px;padding:2rem;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+/* Cover */
+#cover{text-align:center;}
+#cover h1{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(3rem,8vw,5.5rem);font-weight:700;line-height:1.08;
+  background:linear-gradient(135deg,#ffb3d9 0%,#ff3e7f 40%,#c026d3 75%,#8b5cf6 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(255,62,127,.5));
+}
+#cover .sub{
+  margin-top:1rem;color:rgba(255,190,220,.45);
+  font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;
+}
+#cover .tap{
+  margin-top:3.5rem;color:rgba(255,160,210,.4);
+  font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
+  animation:blink 2s ease-in-out infinite;cursor:pointer;
+}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:.9}}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,100,170,.15);
+  border-radius:1.5rem;
+  padding:clamp(1.6rem,5vw,2.8rem) clamp(1.8rem,6vw,3.2rem);
+  width:100%;
+  box-shadow:0 0 80px rgba(180,0,80,.2),inset 0 0 30px rgba(255,80,160,.03);
+  backdrop-filter:blur(20px);
+}
+.card .label{
+  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,130,185,.45);margin-bottom:1rem;
+}
+.card h2{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.2rem,3vw,1.8rem);color:#ffd6ee;
+  margin-bottom:1.1rem;line-height:1.35;
+}
+.card .body{
+  font-size:clamp(.88rem,2vw,1rem);line-height:1.9;
+  color:rgba(255,215,235,.72);font-weight:300;
+  min-height:3em;
+}
+.card .body p+p{margin-top:.85rem;}
+.cursor{display:inline-block;width:2px;height:1.1em;background:#ff6ec7;
+  vertical-align:text-bottom;animation:cur .7s step-end infinite;}
+@keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+.sig{
+  margin-top:1.4rem;text-align:right;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1rem;color:rgba(255,150,200,.6);
+}
+
+/* Choice */
+.choices{
+  display:flex;flex-direction:column;gap:.8rem;
+  margin-top:1.6rem;width:100%;
+}
+.choice-btn{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,100,170,.2);
+  border-radius:.9rem;padding:.95rem 1.4rem;
+  color:rgba(255,200,230,.75);font-size:.92rem;font-weight:400;
+  text-align:left;cursor:pointer;
+  transition:all .25s ease;
+  transform:translateY(12px);opacity:0;
+  animation:slideUp .4s ease forwards;
+}
+.choice-btn:nth-child(2){animation-delay:.1s}
+.choice-btn:nth-child(3){animation-delay:.2s}
+@keyframes slideUp{to{transform:translateY(0);opacity:1}}
+.choice-btn:hover{
+  background:rgba(255,80,160,.12);
+  border-color:rgba(255,100,170,.5);
+  color:#ffd6ee;
+  box-shadow:0 0 20px rgba(255,62,127,.2);
+}
+.choice-btn.chosen{
+  background:linear-gradient(135deg,rgba(192,38,211,.2),rgba(255,62,127,.15));
+  border-color:#ff6ec7;color:#ffd6ee;
+  box-shadow:0 0 24px rgba(255,110,199,.3);
+}
+
+/* Response */
+.response{
+  margin-top:1.2rem;padding:1.1rem 1.4rem;
+  background:rgba(255,62,127,.07);
+  border-left:2px solid #ff6ec7;
+  border-radius:0 .8rem .8rem 0;
+  color:rgba(255,220,240,.8);font-size:.92rem;line-height:1.75;
+  font-style:italic;
+}
+
+/* Next button */
+.btn-next{
+  margin-top:1.8rem;cursor:pointer;border:none;background:none;
+  color:rgba(255,150,200,.5);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.5rem;
+  transition:color .3s,filter .3s;
+}
+.btn-next:hover{color:#ff6ec7;filter:drop-shadow(0 0 8px rgba(255,110,199,.6));}
+.btn-next svg{transition:transform .3s;}
+.btn-next:hover svg{transform:translateX(5px);}
+
+/* Finale */
+#finale{text-align:center;display:flex;flex-direction:column;align-items:center;}
+#finale .big{font-size:clamp(3.5rem,12vw,7rem);animation:hb 1s ease-in-out infinite;}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+#finale h2{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(2rem,5.5vw,3.8rem);
+  background:linear-gradient(135deg,#ffb3d9,#ff3e7f,#c026d3);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 24px rgba(255,62,127,.5));
+  margin-top:1.2rem;
+}
+#finale .sub2{
+  margin-top:.9rem;color:rgba(255,190,220,.5);
+  font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+}
+#finale .restart{
+  margin-top:2.2rem;cursor:pointer;
+  background:linear-gradient(135deg,#c026d3,#ff3e7f);
+  border:none;border-radius:99px;padding:.75rem 2.2rem;
+  color:#fff;font-size:.88rem;letter-spacing:.1em;
+  box-shadow:0 4px 28px rgba(255,62,127,.4);
+  transition:transform .2s,box-shadow .2s;
+}
+#finale .restart:hover{transform:scale(1.05);box-shadow:0 6px 36px rgba(255,62,127,.6);}
+
+/* Scene transition */
+.scene-wrap{animation:fadeUp .7s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div id="progress"></div>
+<div id="stage"></div>
+
+<script>
+// ── Story Data ──────────────────────────────────────────────────────────────
+const STORY = [
+  { id:'cover' },
+
+  {
+    id:'letter', label:'Prologue', sig:'— with wonder,',
+    title:'A name I keep returning to',
+    text:[
+      'There is a name I have been saying quietly to myself for some time now — like a word you discover and suddenly hear everywhere.',
+      'Rastie Lanina. It sounds like something the ocean might whisper if it were trying to be gentle.'
+    ]
+  },
+
+  {
+    id:'choice',
+    prompt:'What do you see when you look at her?',
+    choices:[
+      { text:'Someone who carries light without knowing it',
+        response:'That kind of brightness is the rarest. She doesn\'t perform it. It simply lives in her — in the way she exists in a room, in the warmth she gives without counting the cost.' },
+      { text:'Someone brave enough to be gentle',
+        response:'In a world that mistakes softness for weakness, choosing tenderness takes more courage than anything. She chooses it anyway. That is a kind of strength worth noticing.' },
+      { text:'Someone worth every difficult word',
+        response:'Some people make you want to say things you\'ve never said aloud before. She is one of those people — the kind who make honesty feel less like risk and more like relief.' }
+    ]
+  },
+
+  {
+    id:'letter', label:'Chapter I', sig:'— with adoration,',
+    title:'The small things that are everything',
+    text:[
+      'I have been keeping a quiet collection of details. The way she pays attention to things most people walk past. The way a real laugh sounds different from a polite one, and hers is always real.',
+      'These are not small things at all. They are the whole story, compressed into moments.'
+    ]
+  },
+
+  {
+    id:'choice',
+    prompt:'If you could give her one gift, what would it be?',
+    choices:[
+      { text:'A mirror that shows her what others see',
+        response:'Because the version she sees of herself is missing something — the softness, the quiet strength, the way her presence actually lands on people. She deserves to see it clearly.' },
+      { text:'Permission to take up more space',
+        response:'She has a way of making herself smaller than she is. Someone should tell her: she is allowed to be exactly as large as her heart, and that is very, very large.' },
+      { text:'One moment of total certainty that she is loved',
+        response:'Not suspected, not hoped — known. The kind of certainty that settles in the chest and stays. She deserves that kind of stillness.' }
+    ]
+  },
+
+  {
+    id:'letter', label:'Chapter II', sig:'— with everything,',
+    title:'What I want you to know',
+    text:[
+      'You deserve to be loved in a way that feels like sunlight — consistent, and present even on the days you forget to look up.',
+      'You deserve someone who pays attention. Who remembers the small things. Who chooses you — not once, but every single morning, without making it feel like a sacrifice.',
+      'Rastie, I hope the world eventually gives you a love that matches the size of the one you carry.'
+    ]
+  },
+
+  { id:'finale' }
+];
+
+// ── State ───────────────────────────────────────────────────────────────────
+let step = 0;
+let choicesMade = {};
+const DOT_SCENES = STORY.filter(s=>s.id!=='cover').length;
+
+// ── Heart Engine ─────────────────────────────────────────────────────────────
+const COLORS=['#ff6ec7','#ff3e7f','#ff1a5e','#e040fb','#ce93d8','#f48fb1','#ff80ab','#c51162','#a78bfa','#ffb3d9'];
+const R=(a,b)=>a+Math.random()*(b-a);
+
+function heartSVG(s,c){
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 32 32">
+    <path d="M16 28C16 28 3 19 3 11C3 7.13 6.13 4 10 4C12.39 4 14.5 5.27 16 7.09C17.5 5.27 19.61 4 22 4C25.87 4 29 7.13 29 11C29 19 16 28 16 28Z" fill="${c}" opacity=".88"/>
+  </svg>`;
+}
+
+let heartInterval;
+function spawnHeart(intense=false){
+  const el=document.createElement('div');
+  el.className='heart';
+  const size=R(intense?16:10,intense?58:46);
+  const color=COLORS[Math.floor(Math.random()*COLORS.length)];
+  const dur=R(intense?4:6,intense?10:14);
+  const delay=R(0,intense?1:2);
+  const sway=R(-60,60);
+  el.style.cssText=`left:${R(-2,102)}vw;top:-${size+10}px;`;
+  el.innerHTML=heartSVG(size,color);
+  document.body.appendChild(el);
+  const fallAnim=el.animate([
+    {transform:'translateY(0) rotate(0deg)',opacity:0},
+    {transform:'translateY(5vh) rotate(10deg)',opacity:1,offset:.06},
+    {transform:`translateY(110vh) rotate(${R(-360,360)}deg)`,opacity:0}
+  ],{duration:dur*1000,delay:delay*1000,easing:'linear',fill:'forwards'});
+  el.animate([
+    {marginLeft:'0px'},{marginLeft:`${sway}px`},{marginLeft:`${-sway*.6}px`},{marginLeft:'0px'}
+  ],{duration:dur*1000,delay:delay*1000,easing:'ease-in-out',fill:'forwards'});
+  fallAnim.onfinish=()=>el.remove();
+}
+
+function setHeartRate(intense){
+  clearInterval(heartInterval);
+  const count=intense?8:4, ms=intense?300:500;
+  heartInterval=setInterval(()=>{for(let i=0;i<count;i++)spawnHeart(intense);},ms);
+}
+
+function burst(x,y,count=8){
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.className='heart';
+    const size=R(8,26),color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    const angle=Math.random()*360,dist=R(35,100);
+    const dx=Math.cos(angle*Math.PI/180)*dist,dy=Math.sin(angle*Math.PI/180)*dist;
+    el.style.cssText=`left:${x}px;top:${y}px;`;
+    el.innerHTML=heartSVG(size,color);
+    document.body.appendChild(el);
+    const a=el.animate([
+      {transform:'translate(0,0) scale(1)',opacity:1},
+      {transform:`translate(${dx}px,${dy}px) scale(0)`,opacity:0}
+    ],{duration:600,easing:'ease-out',fill:'forwards'});
+    a.onfinish=()=>el.remove();
+  }
+}
+
+// ── Progress ────────────────────────────────────────────────────────────────
+function updateProgress(){
+  const prog=document.getElementById('progress');
+  prog.innerHTML='';
+  if(step===0) return;
+  const curr=step-1;
+  for(let i=0;i<DOT_SCENES;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i===curr?' active':i<curr?' done':'');
+    prog.appendChild(d);
+  }
+}
+
+// ── Typewriter ──────────────────────────────────────────────────────────────
+function typewrite(el, paragraphs, done){
+  const all=paragraphs.join('\n\n');
+  let i=0;
+  el.innerHTML='<span class="cursor"></span>';
+  const span=document.createElement('span');
+  el.insertBefore(span,el.querySelector('.cursor'));
+  const iv=setInterval(()=>{
+    if(i<all.length){
+      const ch=all[i++];
+      if(ch==='\n'&&all[i]==='\n'){span.innerHTML+='</p><p>';i++;}
+      else span.innerHTML+=ch==='<'?'&lt;':ch;
+    } else {
+      clearInterval(iv);
+      el.querySelector('.cursor')?.remove();
+      if(done) done();
+    }
+  },18);
+  return iv;
+}
+
+// ── Render ──────────────────────────────────────────────────────────────────
+function render(){
+  const s=document.getElementById('stage');
+  const sc=STORY[step];
+  updateProgress();
+
+  if(sc.id==='cover'){
+    s.innerHTML=`<div id="cover" class="scene-wrap">
+      <h1>For Rastie<br/>Lanina</h1>
+      <div class="sub">an interactive love story</div>
+      <div class="tap" id="tap-start">✦ tap to begin ✦</div>
+    </div>`;
+    document.getElementById('tap-start').onclick=advance;
+    setHeartRate(false);
+    return;
+  }
+
+  if(sc.id==='letter'){
+    s.innerHTML=`<div class="scene-wrap" style="width:100%">
+      <div class="card">
+        <div class="label">${sc.label}</div>
+        <h2>${sc.title}</h2>
+        <div class="body" id="body"><p></p></div>
+        <div class="sig" id="sig" style="opacity:0">${sc.sig}</div>
+      </div>
+      <button class="btn-next" id="btn-next" style="opacity:0;pointer-events:none">
+        Continue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>`;
+    const bodyEl=document.getElementById('body').querySelector('p');
+    typewrite(document.getElementById('body'),sc.text,()=>{
+      const sig=document.getElementById('sig');
+      const btn=document.getElementById('btn-next');
+      sig.style.transition='opacity .6s ease';sig.style.opacity='1';
+      btn.style.transition='opacity .5s ease .3s';btn.style.opacity='1';btn.style.pointerEvents='auto';
+      btn.onclick=advance;
+    });
+    return;
+  }
+
+  if(sc.id==='choice'){
+    const prev=choicesMade[step];
+    s.innerHTML=`<div class="scene-wrap" style="width:100%">
+      <div class="card">
+        <div class="label">Your turn</div>
+        <h2>${sc.prompt}</h2>
+        <div class="choices" id="choices">
+          ${sc.choices.map((c,i)=>`<button class="choice-btn${prev===i?' chosen':''}" data-i="${i}">${c.text}</button>`).join('')}
+        </div>
+        <div class="response" id="response" style="${prev!==undefined?'':'display:none'}">
+          ${prev!==undefined?sc.choices[prev].response:''}
+        </div>
+      </div>
+      ${prev!==undefined?`<button class="btn-next" id="btn-next">
+        Continue
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>`:''}
+    </div>`;
+    document.querySelectorAll('.choice-btn').forEach(btn=>{
+      btn.onclick=e=>{
+        const i=+btn.getAttribute('data-i');
+        choicesMade[step]=i;
+        document.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('chosen'));
+        btn.classList.add('chosen');
+        const res=document.getElementById('response');
+        res.style.display='block';res.textContent=sc.choices[i].response;
+        burst(e.clientX,e.clientY,12);
+        if(!document.getElementById('btn-next')){
+          const nb=document.createElement('button');
+          nb.className='btn-next';nb.id='btn-next';
+          nb.innerHTML='Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+          nb.style.cssText='opacity:0;transition:opacity .5s ease .2s;';
+          s.querySelector('.scene-wrap').appendChild(nb);
+          setTimeout(()=>nb.style.opacity='1',50);
+          nb.onclick=advance;
+        }
+      };
+    });
+    if(document.getElementById('btn-next'))
+      document.getElementById('btn-next').onclick=advance;
+    return;
+  }
+
+  if(sc.id==='finale'){
+    setHeartRate(true);
+    s.innerHTML=`<div id="finale" class="scene-wrap">
+      <div class="big">❤️</div>
+      <h2>Always, Rastie.</h2>
+      <div class="sub2">always &amp; forever &nbsp;✦&nbsp; without end</div>
+      <button class="restart" onclick="restart()">Read again ↩</button>
+    </div>`;
+    for(let i=0;i<30;i++) setTimeout(()=>burst(
+      Math.random()*window.innerWidth,
+      Math.random()*window.innerHeight,6
+    ),i*120);
+  }
+}
+
+function advance(){
+  if(step<STORY.length-1){step++;render();}
+}
+function restart(){step=0;choicesMade={};setHeartRate(false);render();}
+
+// ── Click burst ──────────────────────────────────────────────────────────────
+document.addEventListener('click',e=>{
+  const tag=e.target.tagName;
+  if(tag==='BUTTON'||tag==='H1'||tag==='H2') return;
+  burst(e.clientX,e.clientY);
+});
+document.addEventListener('touchstart',e=>{
+  [...e.touches].forEach(t=>burst(t.clientX,t.clientY));
+},{passive:true});
+
+// ── Boot ─────────────────────────────────────────────────────────────────────
+for(let i=0;i<18;i++) spawnHeart();
+setHeartRate(false);
+render();
+</script>
+</body>
+</html>
